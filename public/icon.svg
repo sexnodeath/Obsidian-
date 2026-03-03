@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+    <!-- Dark App Icon Background -->
+    <rect width="512" height="512" fill="#050505" rx="112"/>
+    
+    <g transform="translate(256, 256)">
+
+        <!-- Shard 1 -->
+        <g transform="rotate(0) scale(1.2) translate(0, -50)">
+            <!-- Center the shard so bottom-center is at (0,0) -->
+            <g transform="translate(-35, -190)">
+                <!-- Back core (shadow) -->
+                <polygon points="35,0 70,114 35,190 0,114" fill="#000000"/>
+                
+                <!-- Left facet (light) -->
+                <!-- Gradient simulation: using a flat color base for vector icon -->
+                <polygon points="35,0 35,190 0,114" fill="#2a2a2a"/>
+                
+                <!-- Right facet (dark) -->
+                <polygon points="35,0 70,114 35,190" fill="#101010"/>
+                
+                <!-- Spine highlight -->
+                <polygon points="34.4,0 35.6,0 35.6,190 34.4,190" fill="#ffffff" opacity="0.3"/>
+                
+                <!-- Outer Edge highlight Left -->
+                <polygon points="0,114 1.4,110.2 35,0 35,3.8 1.4,114" fill="#ffffff" opacity="0.1"/>
+            </g>
+        </g>
+    
+        <!-- Shard 2 -->
+        <g transform="rotate(50) scale(0.85) translate(0, -30)">
+            <!-- Center the shard so bottom-center is at (0,0) -->
+            <g transform="translate(-35, -190)">
+                <!-- Back core (shadow) -->
+                <polygon points="35,0 70,114 35,190 0,114" fill="#000000"/>
+                
+                <!-- Left facet (light) -->
+                <!-- Gradient simulation: using a flat color base for vector icon -->
+                <polygon points="35,0 35,190 0,114" fill="#2a2a2a"/>
+                
+                <!-- Right facet (dark) -->
+                <polygon points="35,0 70,114 35,190" fill="#101010"/>
+                
+                <!-- Spine highlight -->
+                <polygon points="34.4,0 35.6,0 35.6,190 34.4,190" fill="#ffffff" opacity="0.3"/>
+                
+                <!-- Outer Edge highlight Left -->
+                <polygon points="0,114 1.4,110.2 35,0 35,3.8 1.4,114" fill="#ffffff" opacity="0.1"/>
+            </g>
+        </g>
+    
+        <!-- Shard 3 -->
+        <g transform="rotate(110) scale(1) translate(0, -40)">
+            <!-- Center the shard so bottom-center is at (0,0) -->
+            <g transform="translate(-35, -190)">
+                <!-- Back core (shadow) -->
+                <polygon points="35,0 70,114 35,190 0,114" fill="#000000"/>
+                
+                <!-- Left facet (light) -->
+                <!-- Gradient simulation: using a flat color base for vector icon -->
+                <polygon points="35,0 35,190 0,114" fill="#2a2a2a"/>
+                
+                <!-- Right facet (dark) -->
+                <polygon points="35,0 70,114 35,190" fill="#101010"/>
+                
+                <!-- Spine highlight -->
+                <polygon points="34.4,0 35.6,0 35.6,190 34.4,190" fill="#ffffff" opacity="0.3"/>
+                
+                <!-- Outer Edge highlight Left -->
+                <polygon points="0,114 1.4,110.2 35,0 35,3.8 1.4,114" fill="#ffffff" opacity="0.1"/>
+            </g>
+        </g>
+    
+        <!-- Shard 4 -->
+        <g transform="rotate(165) scale(1.1) translate(0, -60)">
+            <!-- Center the shard so bottom-center is at (0,0) -->
+            <g transform="translate(-35, -190)">
+                <!-- Back core (shadow) -->
+                <polygon points="35,0 70,114 35,190 0,114" fill="#000000"/>
+                
+                <!-- Left facet (light) -->
+                <!-- Gradient simulation: using a flat color base for vector icon -->
+                <polygon points="35,0 35,190 0,114" fill="#2a2a2a"/>
+                
+                <!-- Right facet (dark) -->
+                <polygon points="35,0 70,114 35,190" fill="#101010"/>
+                
+                <!-- Spine highlight -->
+                <polygon points="34.4,0 35.6,0 35.6,190 34.4,190" fill="#ffffff" opacity="0.3"/>
+                
+                <!-- Outer Edge highlight Left -->
+                <polygon points="0,114 1.4,110.2 35,0 35,3.8 1.4,114" fill="#ffffff" opacity="0.1"/>
+            </g>
+        </g>
+    
+        <!-- Shard 5 -->
+        <g transform="rotate(230) scale(0.7) translate(0, -20)">
+            <!-- Center the shard so bottom-center is at (0,0) -->
+            <g transform="translate(-35, -190)">
+                <!-- Back core (shadow) -->
+                <polygon points="35,0 70,114 35,190 0,114" fill="#000000"/>
+                
+                <!-- Left facet (light) -->
+                <!-- Gradient simulation: using a flat color base for vector icon -->
+                <polygon points="35,0 35,190 0,114" fill="#2a2a2a"/>
+                
+                <!-- Right facet (dark) -->
+                <polygon points="35,0 70,114 35,190" fill="#101010"/>
+                
+                <!-- Spine highlight -->
+                <polygon points="34.4,0 35.6,0 35.6,190 34.4,190" fill="#ffffff" opacity="0.3"/>
+                
+                <!-- Outer Edge highlight Left -->
+                <polygon points="0,114 1.4,110.2 35,0 35,3.8 1.4,114" fill="#ffffff" opacity="0.1"/>
+            </g>
+        </g>
+    
+        <!-- Shard 6 -->
+        <g transform="rotate(295) scale(1.3) translate(0, -65)">
+            <!-- Center the shard so bottom-center is at (0,0) -->
+            <g transform="translate(-35, -190)">
+                <!-- Back core (shadow) -->
+                <polygon points="35,0 70,114 35,190 0,114" fill="#000000"/>
+                
+                <!-- Left facet (light) -->
+                <!-- Gradient simulation: using a flat color base for vector icon -->
+                <polygon points="35,0 35,190 0,114" fill="#2a2a2a"/>
+                
+                <!-- Right facet (dark) -->
+                <polygon points="35,0 70,114 35,190" fill="#101010"/>
+                
+                <!-- Spine highlight -->
+                <polygon points="34.4,0 35.6,0 35.6,190 34.4,190" fill="#ffffff" opacity="0.3"/>
+                
+                <!-- Outer Edge highlight Left -->
+                <polygon points="0,114 1.4,110.2 35,0 35,3.8 1.4,114" fill="#ffffff" opacity="0.1"/>
+            </g>
+        </g>
+    
+    </g>
+</svg>

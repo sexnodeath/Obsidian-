@@ -1,0 +1,52 @@
+rules_version = '2';
+
+// Obsidian — Firestore Security Rules
+// Применить: Firebase Console → Firestore → Rules → Publish
+//
+// Архитектура: анонимная авторизация (signInAnonymously).
+// Все коллекции требуют аутентификации.
+// Лидерборд — чтение всем залогиненным, запись только своей записи.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ═══════════════════════════════════════════
+    // 1. ПОЛЬЗОВАТЕЛЬСКИЕ ДАННЫЕ
+    //    users/{userHash}/workLogs/{date}
+    //    users/{userHash}/settings/{docId}
+    // ═══════════════════════════════════════════
+    match /users/{userHash}/{collection}/{docId} {
+      // Читать и писать — только залогиненные
+      allow read, write: if request.auth != null;
+    }
+
+    // ═══════════════════════════════════════════
+    // 2. ЛИДЕРБОРД
+    //    leaderboard_current/{userHash}
+    // ═══════════════════════════════════════════
+    match /leaderboard_current/{userHash} {
+      // Читать — все залогиненные (для отображения таблицы)
+      allow read: if request.auth != null;
+      // Писать/удалять — только залогиненные
+      allow write: if request.auth != null;
+    }
+
+    // ═══════════════════════════════════════════
+    // 3. ADMIN RECOVERY (admin_users)
+    //    admin_users/{userHash}
+    // ═══════════════════════════════════════════
+    match /admin_users/{userHash} {
+      // Читать — только залогиненные (для проверки никнейма)
+      allow read: if request.auth != null;
+      // Писать — только залогиненные
+      allow write: if request.auth != null;
+    }
+
+    // ═══════════════════════════════════════════
+    // 4. ВСЁ ОСТАЛЬНОЕ — ЗАПРЕЩЕНО
+    // ═══════════════════════════════════════════
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

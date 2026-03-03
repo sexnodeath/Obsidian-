@@ -1,0 +1,288 @@
+/* Glassmorphism Theme Layer - v2.0 Dark Cyber */
+
+:root {
+    /* Core Colors */
+    --bg-deep: linear-gradient(135deg, #0F1117 0%, #12151E 100%);
+
+    --glass-bg: rgba(9, 9, 11, 0.7);
+    --glass-highlight: rgba(226, 185, 111, 0.05);
+    --glass-border: rgba(226, 185, 111, 0.12);
+    --glass-blur: 24px;
+    --glass-white-glow: rgba(255, 255, 255, 0.04); /* Оптимизированное белое свечение */
+
+    --accent-primary: #E2B96F;
+    /* Champagne Gold */
+    --accent-glow: rgba(226, 185, 111, 0.5);
+    --accent-secondary: #3B82F6;
+
+    --text-main: #FAFAFA;
+    --text-muted: #A1A1AA;
+
+    /* Overrides for specific tailwind classes if needed via CSS var injection */
+}
+
+body {
+    background: var(--bg-deep) !important;
+    background-attachment: fixed !important;
+    color: var(--text-main) !important;
+    letter-spacing: -0.015em;
+    /* Tighter tracking for modern look */
+}
+
+h1,
+.text-3xl,
+.text-6xl {
+    letter-spacing: -0.03em;
+    /* Tight headers */
+}
+
+/* Glass Cards Override */
+.bg-surface,
+.bg-surfaceHighlight,
+.card,
+.modal-content {
+    background: linear-gradient(135deg, rgba(24, 24, 27, 0.8) 0%, rgba(9, 9, 11, 0.9) 100%) !important;
+    backdrop-filter: blur(var(--glass-blur)) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(180%) !important;
+    border: 1px solid var(--glass-border) !important;
+    box-shadow: 0 8px 32px var(--glass-white-glow), inset 0 0 0 1px rgba(255, 255, 255, 0.02) !important;
+    border-radius: 28px !important;
+    position: relative;
+    overflow: hidden;
+}
+
+.bg-surface::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--glass-highlight), transparent);
+    opacity: 0.5;
+}
+
+/* Text Colors */
+.text-text-primary,
+h1,
+h2,
+h3,
+.text-3xl,
+.text-2xl,
+.text-xl {
+    color: var(--text-main) !important;
+}
+
+.text-text-secondary,
+.text-sm,
+.text-xs {
+    color: var(--text-muted) !important;
+}
+
+/* Accent Glows */
+/* Main Balance / Earnings */
+.text-accent,
+span.text-2xl.font-medium,
+/* Currency symbol */
+.text-6xl.font-black
+
+/* Big balance number */
+    {
+    color: var(--accent-primary) !important;
+    text-shadow: 0 0 20px rgba(0, 242, 162, 0.25) !important;
+}
+
+/* Button & Active States */
+button:active {
+    transform: scale(0.96);
+}
+
+.bg-accent {
+    background-color: var(--accent-primary) !important;
+    color: #0F1117 !important;
+    /* Dark text on bright accent */
+    box-shadow: 0 0 20px rgba(0, 242, 162, 0.4) !important;
+    border: none !important;
+}
+
+/* Inputs */
+input:not(.bg-transparent),
+select:not(.bg-transparent) {
+    background: rgba(15, 17, 23, 0.6) !important;
+    border: 1px solid var(--glass-border) !important;
+    color: var(--text-main) !important;
+    border-radius: 16px !important;
+    padding: 12px;
+}
+
+/* Explicitly force transparency for inputs with the class */
+input.bg-transparent,
+select.bg-transparent {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    /* Reset padding for embedded inputs */
+}
+
+/* Fix for Currency Selector where select is transparent inside a card */
+select.bg-transparent {
+    background-color: transparent !important;
+    border: none !important;
+    color: var(--text-main) !important;
+    padding: 0 !important;
+    cursor: pointer;
+}
+
+/* Light Mode 2025-2026 Vibe */
+[data-theme="light"] {
+    --glass-bg: rgba(255, 255, 255, 0.75);
+    --glass-border: rgba(200, 210, 225, 0.45);
+    --text-main: #0F172A;
+    --text-muted: #64748B;
+    --accent-primary: #10B981;
+    --accent-secondary: #6366F1;
+}
+
+[data-theme="light"] body {
+    background: #F9FAFB !important;
+    /* Clean light gray-blue */
+    color: var(--text-main) !important;
+}
+
+/* Light Mode Cards & Surfaces */
+[data-theme="light"] .bg-surface,
+[data-theme="light"] .bg-surfaceHighlight,
+[data-theme="light"] .card,
+[data-theme="light"] .modal-content,
+[data-theme="light"] .glass-nav,
+[data-theme="light"] .space-y-3>.rounded-2xl>* {
+    background-color: var(--glass-bg) !important;
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+    border: 1px solid var(--glass-border) !important;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.06), 0 4px 12px rgba(0, 0, 0, 0.04) !important;
+}
+
+[data-theme="light"] .bg-surfaceHighlight {
+    background-color: rgba(255, 255, 255, 0.9) !important;
+}
+
+/* Typography */
+[data-theme="light"] .text-text-primary,
+[data-theme="light"] h1,
+[data-theme="light"] h2,
+[data-theme="light"] h3,
+[data-theme="light"] .font-bold,
+[data-theme="light"] .text-3xl,
+[data-theme="light"] .text-6xl {
+    color: var(--text-main) !important;
+    text-shadow: none !important;
+}
+
+[data-theme="light"] .text-text-secondary,
+[data-theme="light"] .text-text-tertiary,
+[data-theme="light"] .text-sm,
+[data-theme="light"] .text-xs {
+    color: var(--text-muted) !important;
+}
+
+/* Earnings Accent */
+[data-theme="light"] .text-accent,
+[data-theme="light"] span.text-2xl.font-medium,
+/* Currency symbol */
+[data-theme="light"] .text-6xl.font-black {
+    color: var(--accent-primary) !important;
+    background: linear-gradient(135deg, #10B981, #059669);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 1px 3px rgba(16, 185, 129, 0.25) !important;
+}
+
+/* Icon Colors */
+[data-theme="light"] svg.lucide-clock,
+[data-theme="light"] svg.lucide-trending-up {
+    color: var(--accent-secondary) !important;
+    filter: none !important;
+}
+
+[data-theme="light"] svg {
+    color: #475569;
+    /* Slate 600 base for other icons */
+    filter: none !important;
+}
+
+/* Specific component tweaks */
+[data-theme="light"] .bg-accent {
+    background-color: var(--accent-primary) !important;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3) !important;
+    color: #ffffff !important;
+}
+
+[data-theme="light"] input:not(.bg-transparent),
+[data-theme="light"] select:not(.bg-transparent) {
+    background: rgba(255, 255, 255, 0.8) !important;
+    border: 1px solid rgba(200, 210, 225, 0.6) !important;
+    color: var(--text-main) !important;
+}
+
+[data-theme="light"] .fixed.bottom-0 {
+    background: rgba(255, 255, 255, 0.85) !important;
+    border-top: 1px solid var(--glass-border) !important;
+}
+
+/* Bottom Navigation Bar */
+.fixed.bottom-0 {
+    background: rgba(18, 21, 30, 0.85) !important;
+    backdrop-filter: blur(20px) !important;
+    border-top: 1px solid var(--glass-border) !important;
+    padding-bottom: max(env(safe-area-inset-bottom), 16px) !important;
+}
+
+/* Hide scrollbars for clean look */
+::-webkit-scrollbar {
+    display: none;
+}
+
+/* Specific component tweaks */
+/* Remove old hard shadows, prefer glow */
+.shadow-2xl {
+    box-shadow: none !important;
+}
+
+/* Make list items float */
+.space-y-3>.rounded-2xl {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+    /* Allow shadows/spacing */
+}
+
+/* Target the direct children (ListItems) */
+.space-y-3>.rounded-2xl>* {
+    margin-bottom: 12px;
+    background: var(--glass-bg) !important;
+    border: 1px solid var(--glass-border) !important;
+    border-radius: 20px !important;
+    overflow: hidden;
+    /* For inner content */
+}
+
+/* Remove the last item margin if needed, but for floating cards equal spacing is fine */
+.space-y-3>.rounded-2xl>*:last-child {
+    margin-bottom: 0;
+}
+
+/* Remove Arrows/Spinners from Number Input */
+/* Chrome, Safari, Edge, Opera */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* Firefox */
+input[type=number] {
+    -moz-appearance: textfield;
+}

@@ -1,0 +1,470 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
+
+@theme {
+  --color-background: var(--bg-background);
+  --color-surface: var(--bg-surface);
+  --color-surface-highlight: var(--bg-surface-highlight);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-tertiary: var(--text-tertiary);
+  --color-border: var(--border-color);
+
+  --color-success: var(--color-success);
+  --color-error: var(--color-error);
+  --color-warning: var(--color-warning);
+  --color-info: var(--color-info);
+  --color-purple: var(--color-purple);
+  --color-accent: var(--color-accent);
+}
+
+:root {
+  /* ── Event Horizon (The Void) Palette ── */
+  --bg-background: #000000;
+  /* Vantablack */
+  --bg-surface: #030305;
+  /* Deep, barely glowing matter */
+  --bg-surface-highlight: #0A0A14;
+  /* Reflection on black stone */
+
+  --text-primary: #FFFFFF;
+  /* Starlight White */
+  --text-secondary: #B0B0C0;
+  /* Brighter Lunar Dust */
+  --text-tertiary: #808090;
+  /* Brighter Faded Dust */
+
+  --border-color: rgba(255, 255, 255, 0.2);
+  /* Subtle White Radiation */
+
+  /* Functional Colors */
+  --color-success: #10B981;
+  /* Emerald */
+  --color-error: #F97316;
+  /* Event Horizon / Orange-Red */
+  --color-warning: #F59E0B;
+  /* Amber */
+  --color-info: #06B6D4;
+  /* Stellar Cyan */
+  --color-purple: #7C3AED;
+  /* Quantum Violet */
+
+  /* Brand Accent */
+  --color-accent: #7C3AED;
+  /* QUANTUM VIOLET */
+
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  /* Reversed Event Horizon - Blinding Light */
+  --bg-background: #FFFFFF;
+  --bg-surface: #F8F9FA;
+  --bg-surface-highlight: #E9ECEF;
+
+  --text-primary: #121214;
+  --text-secondary: #5A5A6A;
+  --text-tertiary: #8A8A9A;
+
+  --border-color: rgba(124, 58, 237, 0.15);
+
+  --color-success: #059669;
+  --color-error: #EA580C;
+  --color-warning: #D97706;
+  --color-info: #0891B2;
+  --color-purple: #6D28D9;
+
+  --color-accent: #6D28D9;
+
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-background);
+  color: var(--text-primary);
+  font-family: 'Outfit', -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overscroll-behavior-y: none;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Event Horizon Animated Mesh Background - Disabled in favor of GlobalBackground */
+
+/* Cosmic Noise Overlay */
+body::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.06;
+  background-image: url("https://grainy-gradients.vercel.app/noise.svg");
+  filter: contrast(130%) brightness(110%);
+}
+
+@keyframes void-mesh {
+  0% {
+    transform: scale(1) translate(0, 0);
+  }
+
+  50% {
+    transform: scale(1.05) translate(3%, -2%);
+  }
+
+  100% {
+    transform: scale(1) translate(-2%, 2%);
+  }
+}
+
+@keyframes breath {
+
+  0%,
+  100% {
+    transform: scale(1) translate(0, 0);
+    opacity: 0.3;
+  }
+
+  50% {
+    transform: scale(1.2) translate(5%, 5%);
+    opacity: 0.5;
+  }
+}
+
+@keyframes breath-delay {
+
+  0%,
+  100% {
+    transform: scale(1) translate(0, 0);
+    opacity: 0.3;
+  }
+
+  50% {
+    transform: scale(1.3) translate(-5%, -5%);
+    opacity: 0.6;
+  }
+}
+
+.animate-breath {
+  animation: breath 8s ease-in-out infinite;
+}
+
+.animate-breath-delay {
+  animation: breath-delay 10s ease-in-out infinite;
+  animation-delay: 2s;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  outline: none;
+}
+
+button:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.3);
+  outline-offset: 2px;
+}
+
+
+/* Utilities */
+
+@keyframes spin-slow {
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spin-reverse {
+  100% {
+    transform: rotate(-360deg);
+  }
+}
+
+.spin-slow {
+  animation: spin-slow 80s linear infinite;
+}
+
+.spin-reverse-fast {
+  animation: spin-reverse 40s linear infinite;
+}
+
+.pb-safe {
+  padding-bottom: calc(env(safe-area-inset-bottom) + 80px);
+}
+
+/* Added space for bottom bar */
+.pt-safe {
+  padding-top: env(safe-area-inset-top);
+}
+
+/* iOS Glass Effect */
+.glass {
+  background: rgba(28, 28, 30, 0.65);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Animations */
+@keyframes fade-scale {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-enter {
+  animation: fade-scale 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Bouncy Click Effect */
+.active-press:active {
+  transform: scale(0.96);
+  transition: transform 0.1s;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 0px;
+  background: transparent;
+}
+
+/* ── Cosmic UI Utilities (Event Horizon) ── */
+
+.cosmic-surface {
+  background: rgba(3, 3, 5, 0.6);
+  backdrop-filter: blur(40px);
+  -webkit-backdrop-filter: blur(40px);
+  box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.9), inset 0 1px 1px rgba(255, 255, 255, 0.03);
+}
+
+.cosmic-input {
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: var(--text-primary);
+  transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.cosmic-input:focus {
+  outline: none;
+  border-color: rgba(255, 255, 255, 0.4);
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.15), inset 0 2px 4px rgba(0, 0, 0, 0.5);
+  background: rgba(3, 3, 5, 0.8);
+}
+
+.cosmic-input::placeholder {
+  color: rgba(122, 122, 144, 0.5);
+  letter-spacing: 0.2em;
+}
+
+.btn-cosmic {
+  background: linear-gradient(180deg, rgba(10, 10, 20, 1) 0%, rgba(0, 0, 0, 1) 100%);
+  color: var(--text-primary);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.1), inset 0 1px 1px rgba(255, 255, 255, 0.05);
+  transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-cosmic::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at center, rgba(255, 255, 255, 0.15) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.btn-cosmic:hover {
+  border-color: rgba(255, 255, 255, 0.4);
+  box-shadow: 0 0 30px rgba(255, 255, 255, 0.15), inset 0 1px 1px rgba(255, 255, 255, 0.1);
+  transform: translateY(-1px);
+}
+
+.btn-cosmic:hover::before {
+  opacity: 1;
+}
+
+.btn-cosmic:active {
+  transform: scale(0.97) translateY(1px);
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.1), inset 0 2px 5px rgba(0, 0, 0, 0.8);
+}
+
+/* --- Premium Micro-Animations (GPU Optimized) --- */
+
+@keyframes shake-subtle {
+
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  25% {
+    transform: translate3d(-3px, 0, 0);
+  }
+
+  50% {
+    transform: translate3d(3px, 0, 0);
+  }
+
+  75% {
+    transform: translate3d(-1px, 0, 0);
+  }
+}
+
+.animate-shake-subtle {
+  animation: shake-subtle 0.3s cubic-bezier(.36, .07, .19, .97) both;
+  will-change: transform;
+}
+
+@keyframes haptic-bounce {
+  0% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(0.95);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-haptic-bounce {
+  animation: haptic-bounce 0.15s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  will-change: transform;
+}
+
+/* ── WOW: Iridescent Shimmer ── */
+@keyframes iridescent-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.iridescent-border {
+  position: relative;
+}
+
+.iridescent-border::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg,
+      rgba(255, 255, 255, 0.4),
+      rgba(150, 150, 150, 0.3),
+      rgba(255, 255, 255, 0.2),
+      rgba(200, 200, 200, 0.3),
+      rgba(255, 255, 255, 0.4));
+  background-size: 300% 300%;
+  animation: iridescent-shift 6s ease infinite;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: destination-out;
+  mask-composite: exclude;
+  pointer-events: none;
+  will-change: background-position;
+}
+
+/* ── WOW: Aurora Pulse ── */
+@keyframes aurora-pulse {
+
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.35;
+    transform: scale(1.08);
+  }
+}
+
+.aurora-halo {
+  animation: aurora-pulse 8s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* ── WOW: Gentle pulse for today's date ── */
+@keyframes pulse-gentle {
+
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
+  }
+
+  50% {
+    box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.08);
+  }
+}
+
+.animate-pulse-gentle {
+  animation: pulse-gentle 3s ease-in-out infinite;
+  will-change: box-shadow;
+}
+
+/* ── Reusable Utility Classes ── */
+
+/* Replaces: drop-shadow-[0_0_15px_rgba(255,255,255,0.5)] */
+.glow-white {
+  filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.5));
+}
+
+/* Replaces: bg-white/[0.03] border border-white/10 rounded-[2rem] pattern */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(40px);
+  -webkit-backdrop-filter: blur(40px);
+  box-shadow: 0 0 50px rgba(255, 255, 255, 0.05);
+}
+
+/* Replaces: bg-black/60 backdrop-blur-2xl absolute inset-0 z-50 pattern */
+.overlay-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+
+/* Hide scrollbar cross-browser */
+.hide-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
