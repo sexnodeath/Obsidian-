@@ -60,6 +60,13 @@ async function migrateUserData(legacyHash, newHash, username, pin) {
             await deleteDoc(doc(db, 'leaderboard', legacyHash));
         }
 
+        // 4.5. Перенос leaderboard_current entry
+        const lbCurrentDoc = await getDoc(doc(db, 'leaderboard_current', legacyHash));
+        if (lbCurrentDoc.exists()) {
+            await setDoc(doc(db, 'leaderboard_current', newHash), lbCurrentDoc.data());
+            await deleteDoc(doc(db, 'leaderboard_current', legacyHash));
+        }
+
         // 5. Обновить admin_users: создать новый, удалить старый
         await setDoc(doc(db, 'admin_users', newHash), {
             username,
